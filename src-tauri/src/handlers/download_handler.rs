@@ -209,7 +209,7 @@ fn stage_package(bytes: &[u8], staging: &Path, target: &Path, preserve: bool) ->
     Ok(())
 }
 
-/// Turns a version string like `5.0.0` or `v3.3` into a comparable tuple
+/// Turns a version string like `4.0.0` or `v3.3` into a comparable tuple
 fn parse_version(version: &str) -> Option<(u64, u64, u64)> {
     let mut parts = version.trim().trim_start_matches('v').split('.');
 
@@ -253,7 +253,7 @@ mod tests {
 
     #[test]
     fn parses_versions() {
-        assert_eq!(parse_version("5.0.0"), Some((5, 0, 0)));
+        assert_eq!(parse_version("4.0.0"), Some((4, 0, 0)));
         assert_eq!(parse_version("v3.3"), Some((3, 3, 0)));
         assert_eq!(parse_version("5"), Some((5, 0, 0)));
         assert_eq!(parse_version("x.1"), None);
@@ -262,8 +262,8 @@ mod tests {
 
     #[test]
     fn older_major_with_higher_minor_is_not_newer() {
-        assert!(parse_version("3.9.9") < parse_version("5.0.0"));
-        assert!(parse_version("5.0.1") > parse_version("5.0.0"));
+        assert!(parse_version("3.9.9") < parse_version("4.0.0"));
+        assert!(parse_version("5.0.1") > parse_version("4.0.0"));
     }
 
     fn zip_with(entries: &[(&str, &str)]) -> Vec<u8> {
